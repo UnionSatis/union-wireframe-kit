@@ -1,0 +1,8 @@
+{# Header/Document. Page-level fields. No image. Topics is a separate vocabulary from News categories; several values, comma-separated. #}
+{% set field_para_image = null %}
+{% set metadata = [] %}
+{% if field_author %}{% set metadata = metadata|merge([{ key: 'From', value: field_author, field: 'field_author' }]) %}{% endif %}
+{% set metadata = metadata|merge([{ key: 'Published', value: created, field: 'created' }]) %}
+{% if changed %}{% set metadata = metadata|merge([{ key: 'Last updated', value: changed, field: 'changed' }]) %}{% endif %}
+{% if field_topics %}{% set metadata = metadata|merge([{ key: 'Part of', links: field_topics, field: 'field_topics' }]) %}{% endif %}
+{% include "templates/page-header/header.twig" %}

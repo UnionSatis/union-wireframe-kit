@@ -1,0 +1,13 @@
+{% import "templates/global/_macros.twig" as m %}
+<div class="ds_site-search">
+  <form action="{{ site.search_url|default('#') }}" role="search" class="ds_site-search__form" method="GET">
+    <label class="ds_label  visually-hidden" for="site-search">Search</label>
+    <div class="ds_input__wrapper  ds_input__wrapper--has-icon">
+      <input name="q" id="site-search" class="ds_input  ds_site-search__input" type="search" placeholder="Search" autocomplete="off">
+      <button type="submit" class="ds_button  js-site-search-button">
+        <span class="visually-hidden">Search</span>
+        {{ m.icon('search') }}
+      </button>
+    </div>
+  </form>
+</div>

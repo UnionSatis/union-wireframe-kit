@@ -1,0 +1,82 @@
+{% extends "templates/global/layout.twig" %}
+{% block header %}
+<header class="ds_page-header">
+  <h1 class="ds_page-header__title">Basic component kit</h1>
+  <p class="ds_leader">Every component in the Union Drupal component mapping, built from the Scottish Government Design System in greyscale. Each one shows its CMS fields, so designers, developers and clients use the same names.</p>
+</header>
+{% endblock %}
+{% block content %}
+<div class="wf_kit-intro">
+  <p>Source: <strong>{{ source_file }}</strong>, exported {{ built_on }}. Change the spreadsheet, then rebuild: don't edit this page by hand.</p>
+  <p>Heading levels inside the examples are moved down one or two levels so this page has a correct heading order. On a real page, page headers use &lt;h1&gt; and sections use &lt;h2&gt;.</p>
+</div>
+
+<div class="wf_kit-toggle">
+  <button type="button" class="ds_button  ds_button--secondary  ds_button--small  js-field-toggle" aria-pressed="false">Show field names</button>
+</div>
+
+<nav class="ds_contents-nav" aria-label="Components">
+  <h2 class="ds_contents-nav__title">Components</h2>
+  <ul class="ds_contents-nav__list">
+    {% for item in items %}<li class="ds_contents-nav__item"><a class="ds_contents-nav__link" href="#{{ item.id }}">{{ item.name }}</a></li>{% endfor %}
+    <li class="ds_contents-nav__item"><a class="ds_contents-nav__link" href="#site-wide">Site-wide parts</a></li>
+    <li class="ds_contents-nav__item"><a class="ds_contents-nav__link" href="#not-built">Not built yet</a></li>
+  </ul>
+</nav>
+
+{% for item in items %}
+<section class="wf_kit-item" id="{{ item.id }}" aria-labelledby="{{ item.id }}-title">
+  <h2 id="{{ item.id }}-title">{{ item.name }}</h2>
+  <p class="wf_kit-meta">
+    {% if item.paragraph_type %}Paragraph type: <code>{{ item.paragraph_type }}</code>{% for n in item.nested %} with <code>{{ n }}</code>{% endfor %}{% else %}{{ item.kind }}{% endif %}
+    {% if item.used_on|length %} · Used on: {{ item.used_on|join(', ') }}{% endif %}
+    · Template: <code>{{ item.template }}</code>
+  </p>
+  {% for v in item.variants %}
+    {% if item.variants|length > 1 %}<h3>{{ v.label }}</h3>{% endif %}
+    <div class="wf_specimen{% if v.flush %}  wf_specimen--flush{% endif %}">{{ v.html|raw }}</div>
+  {% endfor %}
+  {% if item.gap %}<p class="wf_gap"><strong>Gap:</strong> {{ item.gap }}</p>{% endif %}
+  <details class="ds_details">
+    <summary class="ds_details__summary">Fields for {{ item.name }} ({{ item.fields|length }})</summary>
+    <div class="ds_details__text">
+      <div class="ds_table-wrapper">
+      <table class="ds_table  wf_field-table">
+        <caption class="visually-hidden">Fields for {{ item.name }}</caption>
+        <thead><tr><th scope="col">Field label</th><th scope="col">Machine name</th><th scope="col">Field type</th><th scope="col">Use</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+        {% for f in item.fields %}
+          <tr><th scope="row">{{ f.label }}</th><td><code>{{ f.machine_name }}</code>{% if f.paragraph_type and f.paragraph_type != item.paragraph_type %}<br><small>in <code>{{ f.paragraph_type }}</code></small>{% endif %}</td><td>{{ f.type }}</td><td>{{ f.use }}</td><td>{{ f.notes }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </details>
+</section>
+{% endfor %}
+
+<section class="wf_kit-item" id="site-wide" aria-labelledby="site-wide-title">
+  <h2 id="site-wide-title">Site-wide parts</h2>
+  <p>The skip link, site header, search bar, main navigation, back to top link and footer are shown in use on this page. Press Tab once to see the skip link.</p>
+  <h3>Breadcrumbs</h3>
+  <div class="wf_specimen">{{ breadcrumbs_html|raw }}</div>
+  <h3>Cookie banner</h3>
+  <p class="wf_kit-meta">Only needed if the site sets non-essential cookies.</p>
+  <div class="wf_specimen  wf_specimen--flush">{{ cookie_html|raw }}</div>
+</section>
+
+<section class="wf_kit-item" id="not-built" aria-labelledby="not-built-title">
+  <h2 id="not-built-title">Not built yet</h2>
+  <p>These are on the Template pages tab but not in this kit yet.</p>
+  <div class="ds_table-wrapper">
+  <table class="ds_table">
+    <caption class="visually-hidden">Components not built yet</caption>
+    <thead><tr><th scope="col">Component</th><th scope="col">Why</th><th scope="col">Used on</th></tr></thead>
+    <tbody>
+    {% for g in not_built %}<tr><th scope="row">{{ g.name }}</th><td>{{ g.reason }}</td><td>{{ g.used_on|join(', ') }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

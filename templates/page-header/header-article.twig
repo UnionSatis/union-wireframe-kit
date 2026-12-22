@@ -1,0 +1,7 @@
+{# Header/Article (News article). Page-level fields. Metadata order matches Figma: From, Published, Last updated (optional), Part of. #}
+{% set metadata = [] %}
+{% if field_author %}{% set metadata = metadata|merge([{ key: 'From', value: field_author, field: 'field_author' }]) %}{% endif %}
+{% set metadata = metadata|merge([{ key: 'Published', value: created, field: 'created' }]) %}
+{% if changed %}{% set metadata = metadata|merge([{ key: 'Last updated', value: changed, field: 'changed' }]) %}{% endif %}
+{% if field_category %}{% set metadata = metadata|merge([{ key: 'Part of', links: [field_category], field: 'field_category' }]) %}{% endif %}
+{% include "templates/page-header/header.twig" %}

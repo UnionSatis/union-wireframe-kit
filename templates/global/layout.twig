@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }} | {{ site.name }}</title>
+  {% if meta_search %}<meta name="claude:search" content="{{ meta_search }}">{% endif %}
+  <style>{{ css|raw }}</style>
+</head>
+<body class="{{ body_class }}">
+  <div class="visually-hidden">{{ icon_sprite|raw }}</div>
+  <div class="ds_page" id="page-top">
+    <div class="ds_page__top">
+      {% include "templates/global/skip-link.twig" %}
+      {% if notification %}{% include "templates/global/notification-banner.twig" with notification %}{% endif %}
+      {% include "templates/global/site-header.twig" %}
+    </div>
+    <div class="ds_page__middle">
+      <div class="ds_wrapper">
+        <main id="main-content" class="ds_layout" tabindex="-1">
+          <div class="ds_layout__header">{% block header %}{% endblock %}</div>
+          <div class="ds_layout__content">{% block content %}{% endblock %}</div>
+          {% include "templates/global/back-to-top.twig" %}
+        </main>
+      </div>
+    </div>
+    <div class="ds_page__bottom">
+      {% include "templates/global/footer.twig" %}
+    </div>
+  </div>
+  <script type="module">{{ js|raw }}</script>
+</body>
+</html>

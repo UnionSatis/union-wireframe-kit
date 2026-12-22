@@ -1,0 +1,7 @@
+{# Video (para_v). Needs captions and a transcript. #}
+{% import "templates/global/_macros.twig" as m %}
+<section class="wf_paragraph" data-paragraph="para_v">
+  {% if field_para_heading %}{{ m.heading(section_level|default(2), field_para_heading, 'ds_h2', 'field_para_heading') }}{% endif %}
+  {% if field_para_text %}<div data-field="field_para_text">{{ field_para_text|raw }}</div>{% endif %}
+  {% include "templates/paragraphs/_video.twig" %}
+</section>

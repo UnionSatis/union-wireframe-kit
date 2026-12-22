@@ -1,0 +1,5 @@
+{# Quote (para_quote). The social embed field is not shown: see the To discuss note in the spreadsheet. #}
+<figure class="wf_paragraph  wf_quote" data-paragraph="para_quote">
+  <blockquote data-field="field_para_quote">{{ field_para_quote|raw }}</blockquote>
+  {% if field_para_author %}<figcaption data-field="field_para_author">{{ field_para_author }}</figcaption>{% endif %}
+</figure>

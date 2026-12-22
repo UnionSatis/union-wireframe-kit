@@ -1,0 +1,432 @@
+{
+  "templates": [
+    {
+      "name": "Every template",
+      "description": "Parts that appear on every page of the site, whatever template it uses. Designed and built once.",
+      "components": [
+        {
+          "name": "Skip link",
+          "role": "Global",
+          "variants": null,
+          "in_component_list": "No",
+          "notes": "A link, not a button. First thing a keyboard user reaches."
+        },
+        {
+          "name": "Site navigation",
+          "role": "Global",
+          "variants": null,
+          "in_component_list": "No",
+          "notes": "Logo links to the home page. Logo alt text is the organisation name."
+        },
+        {
+          "name": "Search bar",
+          "role": "Global",
+          "variants": "Empty; focused; with text states",
+          "in_component_list": "No",
+          "notes": "Needs a label (visible, or read out by screen readers)."
+        },
+        {
+          "name": "Notification banner",
+          "role": "Global",
+          "variants": "Information; warning",
+          "in_component_list": "No",
+          "notes": "Set in global settings, not on each page. Close button needs an accessible name."
+        },
+        {
+          "name": "Cookie banner",
+          "role": "Global",
+          "variants": null,
+          "in_component_list": "No",
+          "notes": "Only needed if the site sets non-essential cookies (UK law). Accept and Reject must be equally prominent."
+        },
+        {
+          "name": "Back to top",
+          "role": "Global",
+          "variants": null,
+          "in_component_list": "No",
+          "notes": "A link to the top of the page."
+        },
+        {
+          "name": "Footer",
+          "role": "Global",
+          "variants": null,
+          "in_component_list": "No",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "name": "Homepage",
+      "description": "The front page of the site. Opens with a Hero instead of a page header, and has no breadcrumbs. Points people to the main sections and the latest news.",
+      "components": [
+        {
+          "name": "Hero",
+          "role": "Content",
+          "variants": "With image; without image",
+          "in_component_list": "Yes",
+          "notes": "Holds the page <h1>, so it replaces Header there."
+        },
+        {
+          "name": "Image grid (logos)",
+          "role": "Content",
+          "variants": "Linked; not linked",
+          "in_component_list": "Not yet",
+          "notes": "Logo alt text is the organisation name, or where the link goes if linked."
+        },
+        {
+          "name": "Image and text",
+          "role": "Content",
+          "variants": "With call to action button; without call to action button",
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Video and text",
+          "role": "Content",
+          "variants": "With call to action button; without call to action button",
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Video",
+          "role": "Content",
+          "variants": null,
+          "in_component_list": "Yes",
+          "notes": "Needs a transcript and captions if not included in the video uploaded from a third party video platform."
+        },
+        {
+          "name": "Card navigation",
+          "role": "Content",
+          "variants": "Image=Yes; Image=No; hover; focus",
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Action banner",
+          "role": "Content",
+          "variants": "With image; without image",
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Card/News",
+          "role": "Content",
+          "variants": "With image; without image; hover; focus",
+          "in_component_list": "Yes",
+          "notes": "To discuss: use a Related content grid with source 'Latest news' rather than placing news cards by hand."
+        }
+      ]
+    },
+    {
+      "name": "Basic",
+      "description": "The general-purpose page for most content, such as section landing pages, service information and \"about\" pages. Editors build it from the widest choice of content components.",
+      "components": [
+        {
+          "name": "Breadcrumbs",
+          "role": "Template",
+          "variants": null,
+          "in_component_list": "No",
+          "notes": "Not on the home page. Current page is not a link."
+        },
+        {
+          "name": "Header",
+          "role": "Template",
+          "variants": "Image=Yes; Image=No",
+          "in_component_list": "Yes",
+          "notes": "Holds the page <h1>."
+        },
+        {
+          "name": "Text",
+          "role": "Content",
+          "variants": null,
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Table",
+          "role": "Content",
+          "variants": null,
+          "in_component_list": "Not yet",
+          "notes": "Needs a caption and header cells. Decide how it behaves on small screens (scroll or stack)."
+        },
+        {
+          "name": "Card navigation",
+          "role": "Content",
+          "variants": "Image=Yes; Image=No; hover; focus",
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Image and text",
+          "role": "Content",
+          "variants": "With call to action button; without call to action button",
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Video and text",
+          "role": "Content",
+          "variants": "With call to action button; without call to action button",
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Video",
+          "role": "Content",
+          "variants": null,
+          "in_component_list": "Yes",
+          "notes": "Needs a transcript and captions if not included in the video uploaded from a third party video platform."
+        },
+        {
+          "name": "File download",
+          "role": "Content",
+          "variants": "One file; several files",
+          "in_component_list": "Yes",
+          "notes": "Show file type and size."
+        },
+        {
+          "name": "Action banner",
+          "role": "Content",
+          "variants": "With image; without image",
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Accordion",
+          "role": "Content",
+          "variants": "All closed; one open; Open all",
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Related content grid",
+          "role": "Content",
+          "variants": "Two cards; three cards",
+          "in_component_list": "Yes",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "name": "Article hub",
+      "description": "Lists all news articles, newest first. Visitors can filter by category and move between pages of results. The list updates itself when an article is published.",
+      "components": [
+        {
+          "name": "Breadcrumbs",
+          "role": "Template",
+          "variants": null,
+          "in_component_list": "No",
+          "notes": "Not on the home page. Current page is not a link."
+        },
+        {
+          "name": "Header",
+          "role": "Template",
+          "variants": "Image=Yes; Image=No",
+          "in_component_list": "Yes",
+          "notes": "Holds the page <h1>."
+        },
+        {
+          "name": "Filter bar",
+          "role": "Template",
+          "variants": "Select; radio buttons; checkboxes; Apply and Clear; results count; no results",
+          "in_component_list": "No",
+          "notes": "When results change, screen readers must hear the new count (WCAG 4.1.3)."
+        },
+        {
+          "name": "Card/News",
+          "role": "Template",
+          "variants": "Hover; focus",
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Pagination",
+          "role": "Template",
+          "variants": "First page; middle; last page",
+          "in_component_list": "No",
+          "notes": "The current page must be announced to screen readers."
+        },
+        {
+          "name": "Action banner",
+          "role": "Content",
+          "variants": "With image; without image",
+          "in_component_list": "Yes",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "name": "Article",
+      "description": "A news story or blog post. Shows when it was published and its category. Its summary also appears on its card in the Article hub.",
+      "components": [
+        {
+          "name": "Breadcrumbs",
+          "role": "Template",
+          "variants": null,
+          "in_component_list": "No",
+          "notes": "Not on the home page. Current page is not a link."
+        },
+        {
+          "name": "Header/Article",
+          "role": "Template",
+          "variants": null,
+          "in_component_list": "Yes",
+          "notes": "Metadata: From (author), Published, Last updated, Part of (Category)."
+        },
+        {
+          "name": "Summary",
+          "role": "Content",
+          "variants": null,
+          "in_component_list": "Not yet",
+          "notes": "TL;DR or Summary is a summary that's jargon-free. Also feeds the Card (news) summary. To discuss: same as the Header/Article intro? Make it required so every news card has a summary."
+        },
+        {
+          "name": "Text",
+          "role": "Content",
+          "variants": null,
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Highlighted text",
+          "role": "Content",
+          "variants": null,
+          "in_component_list": "Not yet",
+          "notes": "To discuss: is this Inset text, Warning text, or both?"
+        },
+        {
+          "name": "Quote",
+          "role": "Content",
+          "variants": null,
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Video",
+          "role": "Content",
+          "variants": null,
+          "in_component_list": "Yes",
+          "notes": "Needs a transcript and captions if not included in the video uploaded from a third party video platform."
+        },
+        {
+          "name": "Image",
+          "role": "Content",
+          "variants": null,
+          "in_component_list": "Not yet",
+          "notes": null
+        },
+        {
+          "name": "Editor's note",
+          "role": "Content",
+          "variants": null,
+          "in_component_list": "Not yet",
+          "notes": "Use <h2> and lists. Can include a media contact <h3>."
+        },
+        {
+          "name": "Social media share",
+          "role": "Template",
+          "variants": "Default; hover; focus",
+          "in_component_list": "No",
+          "notes": "Use plain share links. Share widgets load third-party scripts that set cookies."
+        },
+        {
+          "name": "Action banner",
+          "role": "Content",
+          "variants": "With image; without image",
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Related content grid",
+          "role": "Content",
+          "variants": "Two cards; three cards",
+          "in_component_list": "Yes",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "name": "Document",
+      "description": "A longer formal page, such as a publication, guidance or report. Shows when it was published and last updated, and its topics. In-page navigation lets readers jump between sections.",
+      "components": [
+        {
+          "name": "Breadcrumbs",
+          "role": "Template",
+          "variants": null,
+          "in_component_list": "No",
+          "notes": "Not on the home page. Current page is not a link."
+        },
+        {
+          "name": "Header/Document",
+          "role": "Template",
+          "variants": "With and without intro text",
+          "in_component_list": "Yes",
+          "notes": "Metadata: From (author), Published, Last updated, Part of (Topics)."
+        },
+        {
+          "name": "Summary",
+          "role": "Content",
+          "variants": null,
+          "in_component_list": "Not yet",
+          "notes": "TL;DR or Summary is a summary that's jargon-free."
+        },
+        {
+          "name": "In-page navigation",
+          "role": "Template",
+          "variants": null,
+          "in_component_list": "No",
+          "notes": "Built automatically from headings."
+        },
+        {
+          "name": "Text",
+          "role": "Content",
+          "variants": null,
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Highlighted text",
+          "role": "Content",
+          "variants": null,
+          "in_component_list": "Not yet",
+          "notes": "To discuss: is this Inset text, Warning text, or both?"
+        },
+        {
+          "name": "File download",
+          "role": "Content",
+          "variants": "One file; several files",
+          "in_component_list": "Yes",
+          "notes": "Show file type and size."
+        },
+        {
+          "name": "Action banner",
+          "role": "Content",
+          "variants": "With image; without image",
+          "in_component_list": "Yes",
+          "notes": null
+        },
+        {
+          "name": "Footnote",
+          "role": "Content",
+          "variants": null,
+          "in_component_list": "Not yet",
+          "notes": "Example: https://www.cra-arc.gc.ca/wet-boew/demos/footnotes/footnotes-en.html. To discuss: likely a text-editor (CKEditor) feature rather than a paragraph type. Each footnote must link back to where it's referenced."
+        },
+        {
+          "name": "Social media share",
+          "role": "Template",
+          "variants": "Default; hover; focus",
+          "in_component_list": "No",
+          "notes": "Use plain share links. Share widgets load third-party scripts that set cookies."
+        },
+        {
+          "name": "Related content grid",
+          "role": "Content",
+          "variants": "Two cards; three cards",
+          "in_component_list": "Yes",
+          "notes": null
+        }
+      ]
+    }
+  ]
+}

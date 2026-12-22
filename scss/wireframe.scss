@@ -1,0 +1,73 @@
+// Greyscale wireframe theme: the Scottish Government Design System with its brand colours set to greys.
+// Focus stays yellow on purpose: it's an accessibility signal, and testing with keyboard users depends on it.
+// Settings are configured first, so every SGDS module that loads them afterwards gets the greyscale values.
+@use "../node_modules/@scottish-government/design-system/src/base/settings" with (
+  $ds_colour__brand: #333333,
+  $ds_colour__brand--secondary: #1a1a1a
+);
+@use "../node_modules/@scottish-government/design-system/src/design-system";
+
+// ---- Wireframe-only helpers (wf_ prefix: never shipped to Drupal) ----
+.wf_placeholder { background: #ebebeb; display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.wf_paragraph { margin-bottom: 3rem; }
+.wf_paragraph > :last-child { margin-bottom: 0; }
+
+.wf_media-text { display: grid; gap: 2rem; align-items: start; }
+@media (min-width: 768px) {
+  .wf_media-text { grid-template-columns: 1fr 1fr; }
+  .wf_media-text--media-left .wf_media-text__media { order: -1; }
+}
+.wf_media-text__media figcaption, .wf_video-figure figcaption { font-size: 0.875rem; color: #5e5e5e; margin-top: 0.5rem; }
+
+.wf_video { position: relative; aspect-ratio: 16 / 9; background: #ebebeb; display: grid; place-items: center; }
+.wf_video svg { width: 3rem; height: 3rem; color: #333333; }
+.wf_video-figure { margin: 0 0 1rem; }
+
+.wf_action-banner { background: #f8f8f8; padding: 2rem; display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 768px) { .wf_action-banner--has-image { grid-template-columns: 3fr 2fr; } }
+.wf_action-banner > div > :last-child { margin-bottom: 0; }
+
+.wf_quote { margin: 0 0 2rem; padding-left: 1.5rem; border-left: 4px solid #b3b3b3; }
+.wf_quote blockquote { margin: 0 0 0.5rem; font-size: 1.375rem; line-height: 1.45; }
+.wf_quote figcaption { color: #5e5e5e; }
+
+.wf_section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
+
+.wf_card-list { list-style: none; padding: 0; margin: 0 0 2rem; }
+.wf_card-list > li { margin: 0; padding: 0; display: flex; }
+.wf_card-list > li > .ds_card { width: 100%; }
+
+// ---- Kit page ----
+.wf_kit-intro { max-width: 46rem; }
+.wf_kit-item { border-top: 4px solid #1a1a1a; padding-top: 1.5rem; margin-top: 3.5rem; }
+.wf_kit-meta { color: #5e5e5e; font-size: 1rem; }
+.wf_kit-meta code, .wf_field-table code { font-size: 0.875em; background: #f8f8f8; padding: 0 0.25em; }
+.wf_specimen { border: 1px dashed #b3b3b3; padding: 2rem; margin: 1.5rem 0; background: #fff; overflow-x: auto; }
+.wf_specimen--flush { padding: 0; }
+.wf_field-table td, .wf_field-table th { vertical-align: top; }
+.wf_kit-toggle { position: sticky; top: 0; z-index: 20; background: #fff; padding: 0.75rem 0; border-bottom: 1px solid #ebebeb; margin-bottom: 1rem; }
+.wf_kit-toggle .ds_button { margin: 0; }
+.wf_gap { background: #f8f8f8; border-left: 4px solid #5e5e5e; padding: 0.75rem 1rem; }
+
+// "Show field names": outlines every element filled from a CMS field and labels it with the field's machine name.
+// The label (::after, because SGDS uses ::before for dividers) sits inside the top edge, and the element gets room for it.
+.wf_show-fields [data-field] { outline: 2px dashed #1a1a1a; outline-offset: 2px; position: relative; padding-top: 1.6rem !important; }
+.wf_show-fields a[data-field], .wf_show-fields span[data-field], .wf_show-fields .ds_metadata--inline [data-field] { display: inline-block; }
+.wf_show-fields [data-field]::after {
+  content: attr(data-field);
+  position: absolute; left: 0; top: 0; z-index: 10;
+  font: 600 0.75rem/1.35rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #1a1a1a; color: #fff; padding: 0 0.375rem; white-space: nowrap; pointer-events: none;
+}
+.ds_notification__icon { color: currentColor; }
+.ds_notification__close { color: #fff; }
+
+// Kit page: full-width column so examples show at their real width
+.wf_kit .ds_layout { display: block; }
+// Full-width parts (notification, cookie banner) shown inside a kit specimen: stop the nested page wrapper overflowing
+.wf_specimen .ds_wrapper { max-width: none; margin: 0; padding-left: 1rem; padding-right: 2rem; }
+
+// The sticky field-names bar must never hide the element that has keyboard focus (WCAG 2.4.11)
+html:has(.wf_kit) { scroll-padding-top: 5rem; }
+.wf_show-fields .ds_metadata--inline [data-field] { margin-right: 2.5rem; }

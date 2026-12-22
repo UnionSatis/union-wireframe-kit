@@ -1,0 +1,11 @@
+{# Related content grid (para_related). Cards are News article teasers, hand-picked (field_para_nodes) or from a listing source. #}
+{% import "templates/global/_macros.twig" as m %}
+<section class="wf_paragraph" data-paragraph="para_related">
+  <div class="wf_section-head">
+    {{ m.heading(section_level|default(2), field_para_heading, 'ds_h2', 'field_para_heading') }}
+    {% if field_para_link %}<a href="{{ field_para_link.url|default('#') }}" data-field="field_para_link">{{ field_para_link.title }}<span class="visually-hidden"> {{ field_para_heading|lower }}</span></a>{% endif %}
+  </div>
+  <ul class="ds_card-grid  wf_card-list" data-field="field_para_nodes">
+    {% for node in field_para_nodes %}<li>{% include "templates/teasers/node--article--teaser.html.twig" with node %}</li>{% endfor %}
+  </ul>
+</section>
