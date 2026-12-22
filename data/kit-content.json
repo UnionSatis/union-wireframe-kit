@@ -1,0 +1,156 @@
+{
+  "_about": "Sample content for the component kit. Keys under each component are field machine names from the spreadsheet. 'template' is the Twig file that renders it. Plain-language placeholders, never real client content.",
+  "site": {
+    "name": "Site name",
+    "nav": [
+      { "title": "About", "url": "#" },
+      { "title": "Services", "url": "#" },
+      { "title": "News", "url": "#" },
+      { "title": "Publications", "url": "#" },
+      { "title": "Contact", "url": "#" }
+    ],
+    "footer": [
+      { "title": "Accessibility statement", "url": "#" },
+      { "title": "Privacy notice", "url": "#" },
+      { "title": "Cookies", "url": "#" },
+      { "title": "Contact", "url": "#" }
+    ]
+  },
+  "breadcrumbs": [
+    { "title": "Home", "url": "#" },
+    { "title": "Section", "url": "#" },
+    { "title": "Current page" }
+  ],
+  "components": {
+    "Accordion": {
+      "template": "templates/paragraphs/paragraph--para-accordion.html.twig",
+      "variants": [{
+        "label": "Default",
+        "context": {
+          "field_para_heading": "Section heading",
+          "field_para_text": "<p>Intro body copy for the accordion. One or two sentences.</p>",
+          "field_para_accordion_items": [
+            { "field_para_heading": "Section title", "field_para_text": "<p>Section content. Text, lists and links that belong to this section.</p>", "open": true },
+            { "field_para_heading": "Section title", "field_para_text": "<p>Section content.</p>" },
+            { "field_para_heading": "Section title", "field_para_text": "<p>Section content.</p>" }
+          ]
+        }
+      }]
+    },
+    "Action banner": {
+      "template": "templates/paragraphs/paragraph--para-action-banner.html.twig",
+      "variants": [
+        { "label": "With image", "context": { "field_para_heading": "Section heading", "field_para_text": "<p>Body copy. Plain, short sentences that explain what this is about and what to do next.</p>", "field_para_image": true, "field_media_alt": "Description of the image content", "field_para_link": { "title": "Call to action" } } },
+        { "label": "Without image", "context": { "field_para_heading": "Section heading", "field_para_text": "<p>Body copy. Plain, short sentences that explain what this is about and what to do next.</p>", "field_para_link": { "title": "Call to action" } } }
+      ]
+    },
+    "Card/News": {
+      "template": "templates/teasers/node--article--teaser.html.twig",
+      "wrap": "grid",
+      "gap": "No Summary field yet, though the Summary is meant to feed this card. To discuss: take the title, image and date from the article itself.",
+      "variants": [{
+        "label": "With and without image",
+        "items": [
+          { "field_image": true, "field_media_alt": "", "field_title": "News article title", "field_category": "Category", "field_date": "12 December 2026" },
+          { "field_title": "News article title without an image", "field_category": "Category", "field_date": "10 December 2026" }
+        ]
+      }]
+    },
+    "Card navigation": {
+      "template": "templates/paragraphs/paragraph--para-card-nav.html.twig",
+      "wrap": "grid",
+      "gap": "Each para_card_nav is one card, but cards are shown in groups. To discuss: a parent paragraph that holds the cards, like Accordion holds its items.",
+      "variants": [{
+        "label": "Image=Yes and Image=No",
+        "items": [
+          { "field_para_image": true, "field_media_alt": "", "field_para_heading": "Section page title", "field_para_summary": "Page summary. One or two short sentences." },
+          { "field_para_image": true, "field_media_alt": "", "field_para_heading": "Section page title", "field_para_summary": "Page summary. One or two short sentences." },
+          { "field_para_heading": "Section page title", "field_para_summary": "Page summary. One or two short sentences." }
+        ]
+      }]
+    },
+    "File download": {
+      "template": "templates/paragraphs/paragraph--para-file-download.html.twig",
+      "variants": [{
+        "label": "Several files",
+        "context": {
+          "field_para_heading": "Section heading",
+          "field_para_file_download_items": [
+            { "field_para_heading": "File title", "field_para_document": { "type": "PDF", "size": "1.2 MB" } },
+            { "field_para_heading": "Second file title", "field_para_document": { "type": "DOCX", "size": "48 KB" } }
+          ]
+        }
+      }]
+    },
+    "Hero": {
+      "template": "templates/paragraphs/paragraph--para-hero.html.twig",
+      "kind": "Home page only",
+      "variants": [{ "label": "With image", "context": { "field_para_heading": "Page heading", "field_para_text": "Intro body copy. One or two sentences.", "field_para_image": true, "field_media_alt": "Description of the image content", "field_para_link": { "title": "Call to action" } } }]
+    },
+    "Header": {
+      "template": "templates/page-header/header.twig",
+      "kind": "Page-level fields (not a paragraph)",
+      "variants": [
+        { "label": "Image=No", "context": { "breadcrumbs": true, "field_para_heading": "Page heading", "field_para_text": "Intro body copy. One or two sentences." } },
+        { "label": "Image=Yes", "context": { "breadcrumbs": true, "field_para_heading": "Page heading", "field_para_text": "Intro body copy. One or two sentences.", "field_para_image": true, "field_media_alt": "Description of the image content" } }
+      ]
+    },
+    "Header/Article": {
+      "template": "templates/page-header/header-article.twig",
+      "kind": "Page-level fields (not a paragraph)",
+      "variants": [{ "label": "Default", "context": { "breadcrumbs": true, "field_para_heading": "Page heading", "field_para_image": true, "field_media_alt": "Description of the image content", "field_author": "Team or person's name", "created": "16 April 2026", "field_category": { "name": "News category" } } }]
+    },
+    "Header/Document": {
+      "template": "templates/page-header/header-document.twig",
+      "kind": "Page-level fields (not a paragraph)",
+      "variants": [{ "label": "Default", "context": { "breadcrumbs": true, "field_para_heading": "Page heading", "field_author": "Team or person's name", "created": "16 April 2026", "changed": "20 April 2026", "field_topics": [{ "name": "Topic one" }, { "name": "Topic two" }] } }]
+    },
+    "Image and text": {
+      "template": "templates/paragraphs/paragraph--para-i-t.html.twig",
+      "variants": [
+        { "label": "Image on the right", "context": { "field_para_heading": "Section heading", "field_para_text": "<p>Body copy can be <strong>bolded</strong>, <em>italics</em> and <a href=\"#\">linked</a>. Plain, short sentences that explain what this section is about and what to do next.</p><ul><li>Item 1</li><li>Item 2</li><li>Item 3</li></ul>", "field_media_alt": "Description of the image content", "field_para_link": { "title": "Optional button" } } },
+        { "label": "Image on the left", "context": { "field_para_position": "left", "field_para_heading": "Section heading", "field_para_text": "<p>Body copy. Plain, short sentences that explain what this section is about and what to do next.</p>", "field_media_alt": "Description of the image content" } }
+      ]
+    },
+    "Notification banner": {
+      "template": "templates/global/notification-banner.twig",
+      "kind": "Global setting (udcustom)",
+      "flush": true,
+      "variants": [
+        { "label": "Information", "context": { "udcustom_notification_type": "Information", "udcustom_notification_text": "<p>Message. One or two sentences with a <a href=\"#\">link</a>.</p>" } },
+        { "label": "Warning", "context": { "udcustom_notification_type": "Warning", "udcustom_notification_text": "<p>Message. One or two sentences with a <a href=\"#\">link</a>.</p>" } }
+      ]
+    },
+    "Quote": {
+      "template": "templates/paragraphs/paragraph--para-quote.html.twig",
+      "variants": [{ "label": "Default", "context": { "field_para_quote": "<p>“Quote. A short statement in the speaker’s own words.”</p>", "field_para_author": "Name, role" } }]
+    },
+    "Related content grid": {
+      "template": "templates/paragraphs/paragraph--para-related.html.twig",
+      "variants": [{
+        "label": "Three cards",
+        "context": {
+          "field_para_heading": "Related news",
+          "field_para_link": { "title": "See all" },
+          "field_para_nodes": [
+            { "field_image": true, "field_media_alt": "", "field_title": "Related page title", "field_category": "Category", "field_date": "12 December 2026" },
+            { "field_image": true, "field_media_alt": "", "field_title": "Related page title", "field_category": "Category", "field_date": "8 December 2026" },
+            { "field_image": true, "field_media_alt": "", "field_title": "Related page title", "field_category": "Category", "field_date": "1 December 2026" }
+          ]
+        }
+      }]
+    },
+    "Text": {
+      "template": "templates/paragraphs/paragraph--para-t.html.twig",
+      "variants": [{ "label": "Default", "context": { "field_para_heading": "Section heading", "field_para_text": "<p>Body copy can be <strong>bolded</strong>, <em>italics</em> and <a href=\"#\">linked</a>. Plain, short sentences that explain what this section is about and what to do next.</p><p>Second paragraph of body copy with a <a href=\"#\">link</a>.</p><ul><li>Item 1</li><li>Item 2</li><li>Item 3</li></ul>", "field_para_link": { "title": "Optional button" } } }]
+    },
+    "Video": {
+      "template": "templates/paragraphs/paragraph--para-v.html.twig",
+      "variants": [{ "label": "Default", "context": { "field_para_heading": "Section heading", "field_para_text": "<p>Body copy introducing the video.</p>", "field_para_video_title": "Video title", "field_para_document": { "type": "DOCX", "size": "24 KB" } } }]
+    },
+    "Video and text": {
+      "template": "templates/paragraphs/paragraph--para-v-t.html.twig",
+      "variants": [{ "label": "Video on the right", "context": { "field_para_heading": "Section heading", "field_para_text": "<p>Body copy. Plain, short sentences that explain what this section is about and what to do next.</p>", "field_para_video_title": "Video title", "field_para_document": { "type": "DOCX", "size": "24 KB" }, "field_para_link": { "title": "Optional button" } } }]
+    }
+  }
+}

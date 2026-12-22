@@ -1,0 +1,802 @@
+{
+  "shared_settings": [
+    {
+      "label": "Layout",
+      "machine_name": "field_para_layout",
+      "paragraph_type": null,
+      "type": "List (text)",
+      "use": "Width of the component",
+      "notes": "One shared field so the values stay the same everywhere"
+    },
+    {
+      "label": "Style",
+      "machine_name": "field_para_style",
+      "paragraph_type": null,
+      "type": "List (text)",
+      "use": "Background colour scheme",
+      "notes": "Check text and link contrast on every style"
+    },
+    {
+      "label": "Image position",
+      "machine_name": "field_para_position",
+      "paragraph_type": null,
+      "type": "List (text)",
+      "use": "Which side the image or video sits on",
+      "notes": "Stacks on mobile: reading order should stay text-logical"
+    }
+  ],
+  "components": [
+    {
+      "name": "Accordion",
+      "paragraph_type": "para_accordion",
+      "fields": [
+        {
+          "label": "Heading",
+          "machine_name": "field_para_heading",
+          "paragraph_type": "para_accordion",
+          "type": "Text (plain)",
+          "use": "Section heading <h2>",
+          "notes": null
+        },
+        {
+          "label": "Text",
+          "machine_name": "field_para_text",
+          "paragraph_type": "para_accordion",
+          "type": "Text (formatted, long)",
+          "use": "Intro body copy",
+          "notes": null
+        },
+        {
+          "label": "Accordion items",
+          "machine_name": "field_para_accordion_items",
+          "paragraph_type": "para_accordion",
+          "type": "Paragraphs",
+          "use": "The question and answer panels",
+          "notes": "Minimum 2 items"
+        },
+        {
+          "label": "Question",
+          "machine_name": "field_para_heading",
+          "paragraph_type": "para_accordion_item",
+          "type": "Text (plain)",
+          "use": "Item title",
+          "notes": null
+        },
+        {
+          "label": "Answer",
+          "machine_name": "field_para_text",
+          "paragraph_type": "para_accordion_item",
+          "type": "Text (formatted, long)",
+          "use": "Item content",
+          "notes": null
+        }
+      ],
+      "nested_paragraph_types": [
+        "para_accordion_item"
+      ]
+    },
+    {
+      "name": "Action banner",
+      "paragraph_type": "para_action_banner",
+      "fields": [
+        {
+          "label": "Heading",
+          "machine_name": "field_para_heading",
+          "paragraph_type": "para_action_banner",
+          "type": "Text (plain)",
+          "use": "Section heading <h2>",
+          "notes": null
+        },
+        {
+          "label": "Text",
+          "machine_name": "field_para_text",
+          "paragraph_type": "para_action_banner",
+          "type": "Text (formatted, long)",
+          "use": "Body copy",
+          "notes": null
+        },
+        {
+          "label": "Image",
+          "machine_name": "field_para_image",
+          "paragraph_type": "para_action_banner",
+          "type": "Media upload (image)",
+          "use": "Image",
+          "notes": null
+        },
+        {
+          "label": "Alt text",
+          "machine_name": "field_media_alt",
+          "paragraph_type": "para_action_banner",
+          "type": "Text (plain)",
+          "use": "Description of the image content",
+          "notes": "Offer option to set it as a decorative element"
+        },
+        {
+          "label": "Link",
+          "machine_name": "field_para_link",
+          "paragraph_type": "para_action_banner",
+          "type": "Link",
+          "use": "Call to action button",
+          "notes": null
+        }
+      ],
+      "nested_paragraph_types": []
+    },
+    {
+      "name": "Card/News",
+      "paragraph_type": "para_card_news",
+      "fields": [
+        {
+          "label": "Image",
+          "machine_name": "field_image",
+          "paragraph_type": "para_card_news",
+          "type": "Media upload (image)",
+          "use": "Image",
+          "notes": "Recommended aspect ratio of 16:9 (crop). To discuss: the card is pulled from the News article, so it may not need its own paragraph type or fields. Use the article's header image. There's no Summary row yet, though the Summary feeds the card."
+        },
+        {
+          "label": "Alt text",
+          "machine_name": "field_media_alt",
+          "paragraph_type": "para_card_news",
+          "type": "Text (plain)",
+          "use": null,
+          "notes": "Discuss if the image is a decorative (does not include important content)"
+        },
+        {
+          "label": "Title",
+          "machine_name": "field_title",
+          "paragraph_type": "para_card_news",
+          "type": "Text (plain)",
+          "use": "Card heading <h3>",
+          "notes": "Hyperlinked heading. Use the article's title."
+        },
+        {
+          "label": "Category",
+          "machine_name": "field_category",
+          "paragraph_type": "para_card_news",
+          "type": "Entity reference (taxonomy)",
+          "use": "Content filtering",
+          "notes": null
+        },
+        {
+          "label": "Date",
+          "machine_name": "field_date",
+          "paragraph_type": "para_card_news",
+          "type": "Date picker",
+          "use": "Publication date",
+          "notes": "Can be set to a past date. To discuss: use the article's 'created' date (Header/Article Published), not a separate field_date, so the two can't disagree."
+        }
+      ],
+      "nested_paragraph_types": []
+    },
+    {
+      "name": "Card navigation",
+      "paragraph_type": "para_card_nav",
+      "fields": [
+        {
+          "label": "Image",
+          "machine_name": "field_para_image",
+          "paragraph_type": "para_card_nav",
+          "type": "Media upload (image)",
+          "use": "Image",
+          "notes": "Optional, recommended aspect ratio of 16:9"
+        },
+        {
+          "label": "Alt text",
+          "machine_name": "field_media_alt",
+          "paragraph_type": "para_card_nav",
+          "type": "Text (plain)",
+          "use": "Description of the image content",
+          "notes": "Discuss if the image is a decorative (does not include important content)"
+        },
+        {
+          "label": "Heading",
+          "machine_name": "field_para_heading",
+          "paragraph_type": "para_card_nav",
+          "type": "Text (plain)",
+          "use": "Card heading <h3>",
+          "notes": "Hyperlinked heading. Discuss if title is pulled automatically from the child pages"
+        },
+        {
+          "label": "Summary",
+          "machine_name": "field_para_summary",
+          "paragraph_type": "para_card_nav",
+          "type": "Text (plain)",
+          "use": "Body copy (page summary)",
+          "notes": "Optional, but highly recommended"
+        }
+      ],
+      "nested_paragraph_types": []
+    },
+    {
+      "name": "File download",
+      "paragraph_type": "para_file_download",
+      "fields": [
+        {
+          "label": "Heading",
+          "machine_name": "field_para_heading",
+          "paragraph_type": "para_file_download",
+          "type": "Text (plain)",
+          "use": "Section heading <h2>",
+          "notes": "Optional"
+        },
+        {
+          "label": "Files",
+          "machine_name": "field_para_file_download_items",
+          "paragraph_type": "para_file_download",
+          "type": "Paragraphs",
+          "use": "The downloads",
+          "notes": null
+        },
+        {
+          "label": "File",
+          "machine_name": "field_para_document",
+          "paragraph_type": "para_file_download_item",
+          "type": "File upload",
+          "use": "The file",
+          "notes": null
+        },
+        {
+          "label": "Title",
+          "machine_name": "field_para_heading",
+          "paragraph_type": "para_file_download_item",
+          "type": "Text (plain)",
+          "use": "Overrides the file name",
+          "notes": "Hyperlinked heading (download link)"
+        },
+        {
+          "label": "Thumbnail image",
+          "machine_name": "field_para_image",
+          "paragraph_type": "para_file_download_item",
+          "type": "Media upload (image)",
+          "use": "Thumbnail image of the file",
+          "notes": "Optional, set as decorative"
+        },
+        {
+          "label": "Metadata",
+          "machine_name": "N/A",
+          "paragraph_type": "para_file_download_item",
+          "type": "Automatic",
+          "use": "File format and size",
+          "notes": null
+        }
+      ],
+      "nested_paragraph_types": [
+        "para_file_download_item"
+      ]
+    },
+    {
+      "name": "Hero",
+      "paragraph_type": "para_hero",
+      "fields": [
+        {
+          "label": "Heading",
+          "machine_name": "field_para_heading",
+          "paragraph_type": "para_hero",
+          "type": "Text (plain)",
+          "use": "Page heading <h1>",
+          "notes": null
+        },
+        {
+          "label": "Image",
+          "machine_name": "field_para_image",
+          "paragraph_type": "para_hero",
+          "type": "Media upload (image)",
+          "use": "Image",
+          "notes": null
+        },
+        {
+          "label": "Alt text",
+          "machine_name": "field_media_alt",
+          "paragraph_type": "para_hero",
+          "type": "Text (plain)",
+          "use": "Description of the image content",
+          "notes": null
+        },
+        {
+          "label": "Text",
+          "machine_name": "field_para_text",
+          "paragraph_type": "para_hero",
+          "type": "Text (formatted, long)",
+          "use": "Intro body copy",
+          "notes": "Optional"
+        },
+        {
+          "label": "Button",
+          "machine_name": "field_para_link",
+          "paragraph_type": "para_hero",
+          "type": "Link",
+          "use": "Call-to-action button (primary)",
+          "notes": "Discuss if we allow up to 2 buttons"
+        }
+      ],
+      "nested_paragraph_types": []
+    },
+    {
+      "name": "Header",
+      "paragraph_type": null,
+      "fields": [
+        {
+          "label": "Heading",
+          "machine_name": "field_para_heading",
+          "paragraph_type": null,
+          "type": "Text (plain)",
+          "use": "Page heading <h1>",
+          "notes": "To discuss: page-level field, not a paragraph. The page heading is usually Drupal's built-in title; field_para_ names are for paragraph fields."
+        },
+        {
+          "label": "Image",
+          "machine_name": "field_para_image",
+          "paragraph_type": null,
+          "type": "Media upload (image)",
+          "use": "Image",
+          "notes": "To discuss: page-level field, not a paragraph. Suggest one image field that the news card also uses."
+        },
+        {
+          "label": "Alt text",
+          "machine_name": "field_media_alt",
+          "paragraph_type": null,
+          "type": "Text (plain)",
+          "use": "Description of the image content",
+          "notes": null
+        },
+        {
+          "label": "Text",
+          "machine_name": "field_para_text",
+          "paragraph_type": null,
+          "type": "Text (plain)",
+          "use": "Intro body copy",
+          "notes": "Optional"
+        }
+      ],
+      "nested_paragraph_types": []
+    },
+    {
+      "name": "Header/Article",
+      "paragraph_type": null,
+      "fields": [
+        {
+          "label": "Heading",
+          "machine_name": "field_para_heading",
+          "paragraph_type": null,
+          "type": "Text (plain)",
+          "use": "Page heading <h1>",
+          "notes": "Breadcrumbs above it come from the page template. To discuss: page-level field, not a paragraph. The page heading is usually Drupal's built-in title; field_para_ names are for paragraph fields."
+        },
+        {
+          "label": "Text",
+          "machine_name": "field_para_text",
+          "paragraph_type": null,
+          "type": "Text (plain)",
+          "use": "Intro body copy",
+          "notes": "Optional (hidden by default in Figma). To discuss: is this intro the same as the Summary? If so, make it one field that also feeds the news card."
+        },
+        {
+          "label": "Image",
+          "machine_name": "field_para_image",
+          "paragraph_type": null,
+          "type": "Media upload (image)",
+          "use": "Image",
+          "notes": "To discuss: page-level field, not a paragraph. Suggest one image field that the news card also uses."
+        },
+        {
+          "label": "Alt text",
+          "machine_name": "field_media_alt",
+          "paragraph_type": null,
+          "type": "Text (plain)",
+          "use": "Description of the image content",
+          "notes": null
+        },
+        {
+          "label": "Author",
+          "machine_name": "field_author",
+          "paragraph_type": null,
+          "type": "Entity reference (taxonomy)",
+          "use": "Metadata: \"From: Team or person's name\"",
+          "notes": "Optional. Shown as \"From:\". A team or a person. To discuss: an Authors list (taxonomy) keeps names consistent. Don't use Drupal's built-in author: it shows the CMS login name."
+        },
+        {
+          "label": "Published",
+          "machine_name": "created",
+          "paragraph_type": null,
+          "type": "Date picker",
+          "use": "Metadata: \"Published: 16 April 2026\"",
+          "notes": "Drupal's built-in \"Authored on\" date. Can be set to a past date. Format: day month year, no leading zero"
+        },
+        {
+          "label": "Last updated",
+          "machine_name": "changed",
+          "paragraph_type": null,
+          "type": "Automatic",
+          "use": "Metadata: \"Last updated: 20 April 2026\"",
+          "notes": "Optional (hidden by default in Figma). Drupal's built-in date changes on every save, even a typo fix: discuss a separate editable date (field_date_updated) instead"
+        },
+        {
+          "label": "Category",
+          "machine_name": "field_category",
+          "paragraph_type": null,
+          "type": "Entity reference (taxonomy)",
+          "use": "Metadata: \"Part of: News category\" (linked)",
+          "notes": "News categories vocabulary. Same field as Card (news) Category"
+        }
+      ],
+      "nested_paragraph_types": []
+    },
+    {
+      "name": "Header/Document",
+      "paragraph_type": null,
+      "fields": [
+        {
+          "label": "Heading",
+          "machine_name": "field_para_heading",
+          "paragraph_type": null,
+          "type": "Text (plain)",
+          "use": "Page heading <h1>",
+          "notes": "Breadcrumbs above it come from the page template. To discuss: page-level field, not a paragraph. The page heading is usually Drupal's built-in title; field_para_ names are for paragraph fields."
+        },
+        {
+          "label": "Text",
+          "machine_name": "field_para_text",
+          "paragraph_type": null,
+          "type": "Text (plain)",
+          "use": "Intro body copy",
+          "notes": "Optional (hidden by default in Figma)"
+        },
+        {
+          "label": "Author",
+          "machine_name": "field_author",
+          "paragraph_type": null,
+          "type": "Entity reference (taxonomy)",
+          "use": "Metadata: \"From: Team or person's name\"",
+          "notes": "Optional. Shown as \"From:\". A team or a person. To discuss: an Authors list (taxonomy) keeps names consistent. Don't use Drupal's built-in author: it shows the CMS login name."
+        },
+        {
+          "label": "Published",
+          "machine_name": "created",
+          "paragraph_type": null,
+          "type": "Date picker",
+          "use": "Metadata: \"Published: 16 April 2026\"",
+          "notes": "Drupal's built-in \"Authored on\" date. Format: day month year, no leading zero"
+        },
+        {
+          "label": "Last updated",
+          "machine_name": "changed",
+          "paragraph_type": null,
+          "type": "Automatic",
+          "use": "Metadata: \"Last updated: 20 April 2026\"",
+          "notes": "Drupal's built-in date changes on every save, even a typo fix: discuss a separate editable date (field_date_updated) instead"
+        },
+        {
+          "label": "Topics",
+          "machine_name": "field_topics",
+          "paragraph_type": null,
+          "type": "Entity reference (taxonomy)",
+          "use": "Metadata: \"Part of: Topic one, Topic two\" (linked)",
+          "notes": "Topics vocabulary, separate from News categories. Several values allowed, shown comma-separated"
+        }
+      ],
+      "nested_paragraph_types": []
+    },
+    {
+      "name": "Image and text",
+      "paragraph_type": "para_i_t",
+      "fields": [
+        {
+          "label": "Heading",
+          "machine_name": "field_para_heading",
+          "paragraph_type": "para_i_t",
+          "type": "Text (plain)",
+          "use": "Section heading <h2>",
+          "notes": null
+        },
+        {
+          "label": "Image",
+          "machine_name": "field_para_image",
+          "paragraph_type": "para_i_t",
+          "type": "Media upload (image)",
+          "use": "Half-width image",
+          "notes": null
+        },
+        {
+          "label": "Alt text",
+          "machine_name": "field_media_alt",
+          "paragraph_type": "para_i_t",
+          "type": "Text (plain)",
+          "use": "Description of the image content",
+          "notes": null
+        },
+        {
+          "label": "Text",
+          "machine_name": "field_para_text",
+          "paragraph_type": "para_i_t",
+          "type": "Text (formatted, long)",
+          "use": "Body copy",
+          "notes": null
+        },
+        {
+          "label": "Link",
+          "machine_name": "field_para_link",
+          "paragraph_type": "para_i_t",
+          "type": "Link",
+          "use": "Call to action button",
+          "notes": "Optional"
+        }
+      ],
+      "nested_paragraph_types": []
+    },
+    {
+      "name": "Notification banner",
+      "paragraph_type": null,
+      "fields": [
+        {
+          "label": "Show banner",
+          "machine_name": "udcustom_notification_enabled",
+          "paragraph_type": null,
+          "type": "Radio button",
+          "use": "Turns it on and off without deleting the message",
+          "notes": "Site-wide message"
+        },
+        {
+          "label": "Type",
+          "machine_name": "udcustom_notification_type",
+          "paragraph_type": null,
+          "type": "List (select)",
+          "use": null,
+          "notes": "Sets the hidden <h2> (\"Information\" / \"Warning\") and shows the warning icon for Warning. Use ARIA label to tell screen readers that the icon is decorative"
+        },
+        {
+          "label": "Message",
+          "machine_name": "udcustom_notification_text",
+          "paragraph_type": null,
+          "type": "Text (formatted, long)",
+          "use": "Message",
+          "notes": "Allow one or two sentences maximum. Links allowed"
+        },
+        {
+          "label": "Banner ID",
+          "machine_name": "udcustom_notification_id",
+          "paragraph_type": null,
+          "type": "Automatic",
+          "use": "Remember who closed it",
+          "notes": "Should change automatically when the message changes"
+        }
+      ],
+      "nested_paragraph_types": []
+    },
+    {
+      "name": "Quote",
+      "paragraph_type": "para_quote",
+      "fields": [
+        {
+          "label": "Quote",
+          "machine_name": "field_para_quote",
+          "paragraph_type": "para_quote",
+          "type": "Text (formatted, long)",
+          "use": "Body copy",
+          "notes": null
+        },
+        {
+          "label": "Name",
+          "machine_name": "field_para_author",
+          "paragraph_type": "para_quote",
+          "type": "Text (plain)",
+          "use": "Author name",
+          "notes": null
+        },
+        {
+          "label": "Social embed",
+          "machine_name": "field_para_embed",
+          "paragraph_type": "para_quote",
+          "type": "Text (plain)",
+          "use": "Embedded social post (pasted code)",
+          "notes": "Optional. To discuss: pasted code lets editors add any script, and social embeds set cookies."
+        }
+      ],
+      "nested_paragraph_types": []
+    },
+    {
+      "name": "Related content grid",
+      "paragraph_type": "para_related",
+      "fields": [
+        {
+          "label": "Heading",
+          "machine_name": "field_para_heading",
+          "paragraph_type": "para_related",
+          "type": "Text (plain)",
+          "use": "Section heading <h2>",
+          "notes": null
+        },
+        {
+          "label": "Source",
+          "machine_name": "field_para_listing_source",
+          "paragraph_type": "para_related",
+          "type": "List (select)",
+          "use": "Where the cards come from",
+          "notes": null
+        },
+        {
+          "label": "Cards picked",
+          "machine_name": "field_para_nodes",
+          "paragraph_type": "para_related",
+          "type": "Entity reference (content)",
+          "use": "Hand-picked content pages",
+          "notes": "Optional"
+        },
+        {
+          "label": "Link",
+          "machine_name": "field_para_link",
+          "paragraph_type": "para_related",
+          "type": "Link",
+          "use": "Call to action button",
+          "notes": "Optional, add a visually hidden section name so it does not read as a bare \"See all\" (WCAG 2.4.4)"
+        }
+      ],
+      "nested_paragraph_types": []
+    },
+    {
+      "name": "Text",
+      "paragraph_type": "para_t",
+      "fields": [
+        {
+          "label": "Heading",
+          "machine_name": "field_para_heading",
+          "paragraph_type": "para_t",
+          "type": "Text (plain)",
+          "use": "Section heading <h2>",
+          "notes": null
+        },
+        {
+          "label": "Text",
+          "machine_name": "field_para_text",
+          "paragraph_type": "para_t",
+          "type": "Text (formatted, long)",
+          "use": "Body copy",
+          "notes": null
+        },
+        {
+          "label": "Link",
+          "machine_name": "field_para_link",
+          "paragraph_type": "para_t",
+          "type": "Link",
+          "use": "Call to action button",
+          "notes": "Optional"
+        }
+      ],
+      "nested_paragraph_types": []
+    },
+    {
+      "name": "Video",
+      "paragraph_type": "para_v",
+      "fields": [
+        {
+          "label": "Heading",
+          "machine_name": "field_para_heading",
+          "paragraph_type": "para_v",
+          "type": "Text (plain)",
+          "use": "Section heading <h2>",
+          "notes": null
+        },
+        {
+          "label": "Text",
+          "machine_name": "field_para_text",
+          "paragraph_type": "para_v",
+          "type": "Text (formatted, long)",
+          "use": "Body copy",
+          "notes": null
+        },
+        {
+          "label": "Video embed code",
+          "machine_name": "field_para_video_embed",
+          "paragraph_type": "para_v",
+          "type": "Text (plain)",
+          "use": "Pasted YouTube code",
+          "notes": "To discuss: a video URL (Drupal's Remote video media type) is safer than pasted code."
+        },
+        {
+          "label": "Video title",
+          "machine_name": "field_para_video_title",
+          "paragraph_type": "para_v",
+          "type": "Text (plain)",
+          "use": "Video name",
+          "notes": "Accessible name for the player and the iframe title"
+        },
+        {
+          "label": "Thumbnail image",
+          "machine_name": "field_para_image",
+          "paragraph_type": "para_v",
+          "type": "Media upload (image)",
+          "use": "Cover image before play",
+          "notes": null
+        },
+        {
+          "label": "Alt text",
+          "machine_name": "field_media_alt",
+          "paragraph_type": "para_v",
+          "type": "Text (plain)",
+          "use": "Description of the poster image",
+          "notes": "Set as decorative but ensure the play button has a name"
+        },
+        {
+          "label": "Transcript",
+          "machine_name": "field_para_document",
+          "paragraph_type": "para_v",
+          "type": "File upload",
+          "use": "\"Download transcript\" link",
+          "notes": "Link text states the format and size"
+        }
+      ],
+      "nested_paragraph_types": []
+    },
+    {
+      "name": "Video and text",
+      "paragraph_type": "para_v_t",
+      "fields": [
+        {
+          "label": "Heading",
+          "machine_name": "field_para_heading",
+          "paragraph_type": "para_v_t",
+          "type": "Text (plain)",
+          "use": "Section heading <h2>",
+          "notes": null
+        },
+        {
+          "label": "Video embed code",
+          "machine_name": "field_para_video_embed",
+          "paragraph_type": "para_v_t",
+          "type": "Text (plain)",
+          "use": "Pasted YouTube code",
+          "notes": "To discuss: a video URL (Drupal's Remote video media type) is safer than pasted code."
+        },
+        {
+          "label": "Video title",
+          "machine_name": "field_para_video_title",
+          "paragraph_type": "para_v_t",
+          "type": "Text (plain)",
+          "use": "Names the video",
+          "notes": "Accessible name for the player and the iframe title"
+        },
+        {
+          "label": "Thumbnail image",
+          "machine_name": "field_para_image",
+          "paragraph_type": "para_v_t",
+          "type": "Media upload (image)",
+          "use": "Cover image before play",
+          "notes": null
+        },
+        {
+          "label": "Alt text",
+          "machine_name": "field_media_alt",
+          "paragraph_type": "para_v_t",
+          "type": "Text (plain)",
+          "use": "Description of the poster image",
+          "notes": "Set as decorative but ensure the play button has a name"
+        },
+        {
+          "label": "Transcript",
+          "machine_name": "field_para_document",
+          "paragraph_type": "para_v_t",
+          "type": "File upload",
+          "use": "\"Download transcript\" link",
+          "notes": "Link text states the format and size"
+        },
+        {
+          "label": "Text",
+          "machine_name": "field_para_text",
+          "paragraph_type": "para_v_t",
+          "type": "Text (formatted, long)",
+          "use": "Body copy",
+          "notes": null
+        },
+        {
+          "label": "Link",
+          "machine_name": "field_para_link",
+          "paragraph_type": "para_v_t",
+          "type": "Link",
+          "use": "Call to action button",
+          "notes": "Optional"
+        }
+      ],
+      "nested_paragraph_types": []
+    }
+  ]
+}

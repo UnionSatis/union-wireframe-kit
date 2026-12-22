@@ -1,0 +1,10 @@
+{# Card navigation (para_card_nav): one card. The heading is the link and the whole card is clickable. #}
+{% import "templates/global/_macros.twig" as m %}
+{% set level = card_level|default(3) %}
+<div class="ds_card  ds_card--navigation" data-paragraph="para_card_nav">
+  {% if field_para_image %}<div class="ds_card__media">{{ m.image(field_media_alt, placeholders.image, null, 'field_para_image') }}</div>{% endif %}
+  <div class="ds_card__content">
+    <h{{ level }} class="ds_card__title" data-field="field_para_heading"><a class="ds_card__link  ds_card__link--cover" href="{{ url|default('#') }}">{{ field_para_heading }}</a></h{{ level }}>
+    {% if field_para_summary %}<p class="ds_card__content-main" data-field="field_para_summary">{{ field_para_summary }}</p>{% endif %}
+  </div>
+</div>

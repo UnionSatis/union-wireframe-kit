@@ -1,0 +1,33 @@
+{% import "templates/global/_macros.twig" as m %}
+<header class="ds_site-header" role="banner">
+  <div class="ds_wrapper">
+    <div class="ds_site-header__content">
+      <div class="ds_site-branding">
+        <a class="ds_site-branding__logo  ds_site-branding__link" href="{{ site.home_url|default('#') }}">
+          <img class="ds_site-branding__logo-image" src="{{ placeholders.logo }}" alt="{{ site.name }} home page">
+        </a>
+      </div>
+      <div class="ds_site-header__controls">
+        <label aria-controls="mobile-navigation" class="ds_site-header__control  js-toggle-menu" for="menu">
+          <span class="ds_site-header__control-text">Menu</span>
+          {{ m.icon('menu', 'ds_site-header__control-icon') }}
+          {{ m.icon('close', 'ds_site-header__control-icon  ds_site-header__control-icon--active-icon') }}
+        </label>
+      </div>
+      <input class="ds_site-navigation__toggle" id="menu" type="checkbox">
+      <nav id="mobile-navigation" class="ds_site-navigation  ds_site-navigation--mobile" data-module="ds-mobile-navigation-menu" aria-label="Main">
+        {% include "templates/global/_nav-list.twig" %}
+      </nav>
+      <div class="ds_site-header__search">
+        {% include "templates/global/search-bar.twig" %}
+      </div>
+    </div>
+  </div>
+  <div class="ds_site-header__navigation">
+    <div class="ds_wrapper">
+      <nav class="ds_site-navigation" aria-label="Main">
+        {% include "templates/global/_nav-list.twig" %}
+      </nav>
+    </div>
+  </div>
+</header>

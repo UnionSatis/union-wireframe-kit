@@ -1,0 +1,9 @@
+{# Breadcrumbs: from the page template. Not on the home page. The current page is not a link. #}
+<nav aria-label="{{ breadcrumb_label|default('Breadcrumb') }}">
+  <ol class="ds_breadcrumbs">
+    {% for crumb in breadcrumbs %}
+    {% if loop.last %}<li class="ds_breadcrumbs__item" aria-current="page">{{ crumb.title }}</li>
+    {% else %}<li class="ds_breadcrumbs__item"><a class="ds_breadcrumbs__link" href="{{ crumb.url|default('#') }}">{{ crumb.title }}</a></li>{% endif %}
+    {% endfor %}
+  </ol>
+</nav>

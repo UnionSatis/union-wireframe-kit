@@ -1,0 +1,8 @@
+<ul class="ds_site-navigation__list">
+  {% for item in site.nav %}
+  <li class="ds_site-navigation__item">
+    {% if item.current %}<a href="{{ item.url|default('#') }}" class="ds_site-navigation__link  ds_current" aria-current="page">{{ item.title }}</a>
+    {% else %}<a href="{{ item.url|default('#') }}" class="ds_site-navigation__link">{{ item.title }}</a>{% endif %}
+  </li>
+  {% endfor %}
+</ul>

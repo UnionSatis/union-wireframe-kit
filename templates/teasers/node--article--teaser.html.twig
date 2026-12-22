@@ -1,0 +1,13 @@
+{# Card/News: the News article's teaser, generated from the article (not a paragraph editors place).
+   Title, image, category and date should come from the article's own fields. #}
+{% import "templates/global/_macros.twig" as m %}
+<div class="ds_card">
+  {% if field_image %}<div class="ds_card__media">{{ m.image(field_media_alt, placeholders.image, null, 'field_image') }}</div>{% endif %}
+  <div class="ds_card__content">
+    <dl class="ds_metadata  ds_metadata--inline">
+      <div class="ds_metadata__item" data-field="field_category"><dt class="ds_metadata__key  visually-hidden">Category</dt><dd class="ds_metadata__value">{{ field_category }}</dd></div>
+      <div class="ds_metadata__item" data-field="field_date"><dt class="ds_metadata__key  visually-hidden">Published</dt><dd class="ds_metadata__value">{{ field_date }}</dd></div>
+    </dl>
+    <h{{ card_level|default(3) }} class="ds_card__title" data-field="field_title"><a class="ds_card__link  ds_card__link--cover" href="{{ url|default('#') }}">{{ field_title }}</a></h{{ card_level|default(3) }}>
+  </div>
+</div>

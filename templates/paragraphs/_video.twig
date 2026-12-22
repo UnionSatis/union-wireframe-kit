@@ -1,0 +1,9 @@
+{# Shared video block for para_v and para_v_t. The wireframe shows a placeholder, not a player. #}
+{% import "templates/global/_macros.twig" as m %}
+<figure class="wf_video-figure">
+  <div class="wf_video" role="img" aria-label="Video placeholder: {{ field_para_video_title }}" data-field="field_para_video_embed">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+  </div>
+  <figcaption data-field="field_para_video_title">{{ field_para_video_title }}</figcaption>
+</figure>
+{% if field_para_document %}<p><a href="#" data-field="field_para_document">Download transcript ({{ field_para_document.type }}, {{ field_para_document.size }})</a></p>{% endif %}

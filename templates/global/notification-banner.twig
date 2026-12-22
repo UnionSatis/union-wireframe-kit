@@ -1,0 +1,15 @@
+{# Notification banner: site-wide, set in udcustom global settings. Shown only when udcustom_notification_enabled is on. #}
+{% import "templates/global/_macros.twig" as m %}
+<div class="ds_notification  ds_reversed" data-module="ds-notification" data-field="udcustom_notification_enabled">
+  <div class="ds_wrapper">
+    <div class="ds_notification__content">
+      <h2 class="visually-hidden" data-field="udcustom_notification_type">{{ udcustom_notification_type }}</h2>
+      {% if udcustom_notification_type == 'Warning' %}<span class="ds_notification__icon" aria-hidden="true">{{ m.icon('priority_high') }}</span>{% endif %}
+      <div class="ds_notification__text" data-field="udcustom_notification_text">{{ udcustom_notification_text|raw }}</div>
+      <button class="ds_notification__close  js-close-notification" type="button" data-field="udcustom_notification_id">
+        <span class="visually-hidden">Close this notification</span>
+        {{ m.icon('close') }}
+      </button>
+    </div>
+  </div>
+</div>

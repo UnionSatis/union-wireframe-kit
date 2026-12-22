@@ -1,0 +1,12 @@
+{# Hero (para_hero). Home page only: holds the page <h1>, so it replaces Header there. #}
+{% import "templates/global/_macros.twig" as m %}
+<header class="ds_feature-header" data-paragraph="para_hero">
+  <div class="ds_feature-header__primary">
+    {{ m.heading(page_level|default(1), field_para_heading, 'ds_feature-header__title  ds_h1', 'field_para_heading') }}
+    {% if field_para_text %}<p class="ds_leader" data-field="field_para_text">{{ field_para_text }}</p>{% endif %}
+    {% if field_para_link %}<a class="ds_button" href="{{ field_para_link.url|default('#') }}" data-field="field_para_link">{{ field_para_link.title }}</a>{% endif %}
+  </div>
+  {% if field_para_image %}
+  <div class="ds_feature-header__secondary">{{ m.image(field_media_alt, placeholders.image, null, 'field_para_image') }}</div>
+  {% endif %}
+</header>

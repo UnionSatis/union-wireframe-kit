@@ -1,0 +1,17 @@
+{# Shared helpers. Heading levels are variables so the same template is correct on a real page (h1/h2) and nested in the kit (h3). #}
+{% macro heading(level, text, class, field) %}<h{{ level }}{% if class %} class="{{ class }}"{% endif %}{% if field %} data-field="{{ field }}"{% endif %}>{{ text }}</h{{ level }}>{% endmacro %}
+
+{% macro image(alt, src, ratio, field) %}<div class="ds_aspect-box{% if ratio %} ds_aspect-box--{{ ratio }}{% endif %}"{% if field %} data-field="{{ field }}"{% endif %}><img class="ds_aspect-box__inner wf_placeholder" src="{{ src }}" alt="{{ alt }}"></div>{% endmacro %}
+
+{% macro icon(id, class) %}<svg class="ds_icon{% if class %}  {{ class }}{% endif %}" aria-hidden="true" role="img"><use href="#{{ id }}"></use></svg>{% endmacro %}
+
+{% macro metadata(items, inline) %}
+<dl class="ds_metadata{% if inline %}  ds_metadata--inline{% endif %}">
+  {% for item in items %}
+  <div class="ds_metadata__item"{% if item.field %} data-field="{{ item.field }}"{% endif %}>
+    <dt class="ds_metadata__key{% if inline %}  visually-hidden{% endif %}">{{ item.key }}</dt>
+    <dd class="ds_metadata__value">{% if item.links %}{% for l in item.links %}<a href="{{ l.url|default('#') }}">{{ l.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% else %}{{ item.value }}{% endif %}</dd>
+  </div>
+  {% endfor %}
+</dl>
+{% endmacro %}

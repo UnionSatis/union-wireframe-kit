@@ -1,0 +1,23 @@
+{# Header (Basic template). Page-level fields, not a paragraph. Holds the page <h1>. Breadcrumbs come from the page template.
+   Variants: Image=No (ds_page-header), Image=Yes (ds_feature-header). #}
+{% import "templates/global/_macros.twig" as m %}
+{% set level = page_level|default(1) %}
+{% if breadcrumbs %}{% include "templates/global/breadcrumbs.twig" %}{% endif %}
+{% if field_para_image %}
+<header class="ds_feature-header">
+  <div class="ds_feature-header__primary">
+    {{ m.heading(level, field_para_heading, 'ds_feature-header__title  ds_h1', 'field_para_heading') }}
+    {% if field_para_text %}<p class="ds_leader" data-field="field_para_text">{{ field_para_text }}</p>{% endif %}
+    {% if metadata %}{{ m.metadata(metadata) }}{% endif %}
+  </div>
+  <div class="ds_feature-header__secondary">
+    {{ m.image(field_media_alt, placeholders.image, null, 'field_para_image') }}
+  </div>
+</header>
+{% else %}
+<header class="ds_page-header">
+  {{ m.heading(level, field_para_heading, 'ds_page-header__title  ds_h1', 'field_para_heading') }}
+  {% if field_para_text %}<p class="ds_leader" data-field="field_para_text">{{ field_para_text }}</p>{% endif %}
+  {% if metadata %}<div class="ds_page-header__metadata">{{ m.metadata(metadata) }}</div>{% endif %}
+</header>
+{% endif %}

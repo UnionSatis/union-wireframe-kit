@@ -1,0 +1,24 @@
+{
+  "name": "union-wireframe-kit",
+  "version": "1.0.0",
+  "description": "Greyscale wireframe kit built from the Union Drupal component mapping and the Scottish Government Design System",
+  "scripts": {
+    "export": "node scripts/export-spreadsheet.mjs",
+    "build": "node scripts/build.mjs",
+    "kit": "npm run export && npm run build",
+    "check": "node scripts/check.mjs"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@scottish-government/design-system": "^4.4.3",
+    "sass": "^2.3.0",
+    "twig": "^1.17.1",
+    "xlsx": "^0.18.5"
+  },
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1"
+  }
+}

@@ -1,0 +1,15 @@
+{# Accordion (para_accordion) with nested para_accordion_item paragraphs. Minimum 2 items. #}
+{% import "templates/global/_macros.twig" as m %}
+<section class="wf_paragraph" data-paragraph="para_accordion">
+  {% if field_para_heading %}{{ m.heading(section_level|default(2), field_para_heading, 'ds_h2', 'field_para_heading') }}{% endif %}
+  {% if field_para_text %}<div data-field="field_para_text">{{ field_para_text|raw }}</div>{% endif %}
+  <div class="ds_accordion" data-module="ds-accordion" data-field="field_para_accordion_items">
+    <button type="button" class="ds_link  ds_accordion__open-all  js-open-all">Open all <span class="visually-hidden">sections</span></button>
+    {% for item in field_para_accordion_items %}
+    <details class="ds_accordion-item" data-paragraph="para_accordion_item"{% if item.open %} open{% endif %}>
+      <summary class="ds_accordion-item__header"><span data-field="field_para_heading">{{ item.field_para_heading }}</span><span class="ds_accordion-item__indicator"></span></summary>
+      <div class="ds_accordion-item__body" data-field="field_para_text">{{ item.field_para_text|raw }}</div>
+    </details>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,24 @@
+{# File download (para_file_download) with nested para_file_download_item paragraphs. Shows file type and size. #}
+{% import "templates/global/_macros.twig" as m %}
+<section class="wf_paragraph" data-paragraph="para_file_download">
+  {% if field_para_heading %}{{ m.heading(section_level|default(2), field_para_heading, 'ds_h2', 'field_para_heading') }}{% endif %}
+  <div data-field="field_para_file_download_items">
+  {% for item in field_para_file_download_items %}
+  {% set fid = 'file-' ~ uid ~ '-' ~ loop.index %}
+  <div class="ds_file-download" data-paragraph="para_file_download_item">
+    <div class="ds_file-download__thumbnail" data-field="field_para_image">
+      <a class="ds_file-download__thumbnail-link" aria-hidden="true" tabindex="-1" href="#"><img class="ds_file-download__thumbnail-image" src="{{ placeholders.document }}" alt=""></a>
+    </div>
+    <div class="ds_file-download__content">
+      <a href="#" class="ds_file-download__title" aria-describedby="{{ fid }}" data-field="field_para_heading">{{ item.field_para_heading }}</a>
+      <div id="{{ fid }}" class="ds_file-download__details" data-field="field_para_document">
+        <dl class="ds_metadata  ds_metadata--inline">
+          <div class="ds_metadata__item"><dt class="ds_metadata__key  visually-hidden">File type</dt><dd class="ds_metadata__value">{{ item.field_para_document.type }}</dd></div>
+          <div class="ds_metadata__item"><dt class="ds_metadata__key  visually-hidden">File size</dt><dd class="ds_metadata__value">{{ item.field_para_document.size }}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  </div>
+</section>
